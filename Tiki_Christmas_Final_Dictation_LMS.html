@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tiki · Christmas Final Review LMS</title>
+<style>
+:root{
+  --red:#b32025;
+  --deep-red:#8e171b;
+  --green:#176b45;
+  --deep-green:#0f4f34;
+  --gold:#d9ad3b;
+  --cream:#fffaf0;
+  --ink:#2b2b2b;
+  --snow:#ffffff;
+  --line:#eadfca;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 20px 20px, rgba(255,255,255,.95) 0 2px, transparent 3px),
+    radial-gradient(circle at 90px 70px, rgba(255,255,255,.8) 0 2px, transparent 3px),
+    linear-gradient(180deg,#103f2d 0%,#176b45 35%,#b32025 100%);
+  background-size:120px 120px,160px 160px,auto;
+  min-height:100vh;
+}
+body:before, body:after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+}
+body:before{
+  background:
+    radial-gradient(circle at 10% 15%,rgba(255,255,255,.7) 0 3px,transparent 4px),
+    radial-gradient(circle at 40% 22%,rgba(255,255,255,.5) 0 2px,transparent 3px),
+    radial-gradient(circle at 70% 12%,rgba(255,255,255,.7) 0 3px,transparent 4px),
+    radial-gradient(circle at 85% 30%,rgba(255,255,255,.55) 0 2px,transparent 3px);
+}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:24px}
+.hero{
+  background:rgba(255,250,240,.97);
+  border:4px solid var(--gold);
+  border-radius:28px;
+  padding:28px;
+  box-shadow:0 14px 36px rgba(0,0,0,.22);
+  margin-bottom:22px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero:before,.hero:after{
+  position:absolute;
+  font-size:64px;
+  opacity:.15;
+}
+.hero:before{content:"🎄";left:18px;top:10px}
+.hero:after{content:"🎁";right:18px;bottom:8px}
+.badge{
+  display:inline-block;
+  background:var(--red);
+  color:#fff;
+  padding:8px 14px;
+  border-radius:999px;
+  font-weight:700;
+  letter-spacing:.04em;
+  margin-bottom:10px;
+}
+h1{
+  margin:4px 0 8px;
+  color:var(--deep-green);
+  font-size:clamp(30px,5vw,50px);
+  font-family:Georgia, "Times New Roman", serif;
+}
+.subtitle{
+  color:#6b5844;
+  font-size:1.05rem;
+  margin:0 auto;
+  max-width:760px;
+}
+.student-panel{
+  margin-top:22px;
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:12px;
+  align-items:end;
+  text-align:left;
+}
+label{font-weight:700;color:var(--deep-green)}
+input{
+  width:100%;
+  margin-top:7px;
+  padding:13px 14px;
+  border:2px solid #d9ccb4;
+  border-radius:14px;
+  font-size:1rem;
+  background:#fff;
+}
+button{
+  border:0;
+  border-radius:14px;
+  padding:12px 16px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.2s transform,.2s opacity;
+}
+button:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--red);color:white}
+.btn-success{background:var(--green);color:white}
+.btn-light{background:#f4ead6;color:#604a2d}
+.btn-gold{background:var(--gold);color:#3d2f10}
+.progress-box{
+  margin-top:18px;
+  padding:15px 16px;
+  background:#fff;
+  border:2px dashed #d8c4a0;
+  border-radius:18px;
+}
+.progress-label{
+  display:flex;
+  justify-content:space-between;
+  font-weight:800;
+  color:var(--deep-green);
+  margin-bottom:8px;
+}
+.bar{
+  height:14px;
+  background:#efe6d3;
+  border-radius:999px;
+  overflow:hidden;
+}
+.bar>div{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--green),var(--gold),var(--red));
+  transition:.35s;
+}
+.grid{display:grid;gap:22px}
+.activity{
+  background:rgba(255,250,240,.98);
+  border:3px solid var(--gold);
+  border-radius:24px;
+  padding:20px;
+  box-shadow:0 12px 28px rgba(0,0,0,.2);
+  position:relative;
+}
+.activity:before{
+  content:"❄";
+  position:absolute;
+  top:10px;
+  right:16px;
+  color:#a8cfe8;
+  font-size:30px;
+}
+.activity-head{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.title-row{display:flex;gap:12px;align-items:center}
+.num{
+  display:grid;
+  place-items:center;
+  width:44px;height:44px;
+  border-radius:50%;
+  background:var(--red);
+  color:white;
+  font-weight:900;
+  font-size:1.1rem;
+  border:3px solid var(--gold);
+}
+.activity h2{margin:0;color:var(--deep-green)}
+.activity p{margin:.35rem 0 0;color:#705c48}
+.status{
+  padding:8px 10px;
+  border-radius:999px;
+  background:#f1e8d6;
+  color:#765f3f;
+  font-size:.86rem;
+  font-weight:800;
+}
+.status.done{background:#dff2e7;color:#176b45}
+.embed{
+  overflow:hidden;
+  border-radius:18px;
+  border:3px solid #efe0bf;
+  background:#fff;
+}
+iframe{
+  display:block;
+  width:100%;
+  height:520px;
+  border:0;
+}
+.actions{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-top:14px;
+}
+.small-note{font-size:.9rem;color:#7f6a54}
+.challenge{
+  margin-top:24px;
+  background:rgba(255,250,240,.98);
+  border:4px solid var(--gold);
+  border-radius:24px;
+  padding:24px;
+  box-shadow:0 12px 28px rgba(0,0,0,.2);
+  text-align:center;
+}
+.challenge h2{color:var(--deep-red);margin-top:0}
+.challenge-box{
+  background:#fff;
+  border:2px dashed #d2b96e;
+  border-radius:18px;
+  padding:18px;
+  max-width:760px;
+  margin:16px auto 0;
+}
+.challenge-box strong{color:var(--deep-green)}
+.footer{
+  text-align:center;
+  color:#fff;
+  padding:28px 8px 12px;
+  font-weight:700;
+  text-shadow:0 2px 4px rgba(0,0,0,.3);
+}
+@media(max-width:700px){
+  .student-panel{grid-template-columns:1fr}
+  iframe{height:450px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section class="hero">
+  <div class="badge">🎄 Tiki Christmas Review LMS 🎄</div>
+  <h1>English Final Dictation Review</h1>
+  <p class="subtitle">
+    Christmas Vocabulary · Practice spelling, recognition, and writing before the final dictation.
+  </p>
+
+  <div class="student-panel">
+    <div>
+      <label for="studentName">Student name</label>
+      <input id="studentName" type="text" placeholder="Write your name here">
+    </div>
+    <button class="btn-primary" onclick="saveName()">Save name</button>
+  </div>
+
+  <div class="progress-box">
+    <div class="progress-label">
+      <span>Christmas Review Progress</span>
+      <span id="progressText">0 of 3 completed</span>
+    </div>
+    <div class="bar"><div id="progressBar"></div></div>
+  </div>
+</section>
+
+<main class="grid">
+
+<section class="activity">
+  <div class="activity-head">
+    <div class="title-row">
+      <div class="num">1</div>
+      <div>
+        <h2>Christmas Vocabulary Match</h2>
+        <p>Recognize and connect the vocabulary words.</p>
+      </div>
+    </div>
+    <span class="status" id="status1">Pending</span>
+  </div>
+
+  <div class="embed">
+    <iframe src="https://wordwall.net/embed/1e34a6de11bb430186670a7a5d55032a?themeId=65&templateId=3&fontStackId=0" allowfullscreen></iframe>
+  </div>
+
+  <div class="actions">
+    <button class="btn-success" onclick="markDone(1)">✓ I completed this activity</button>
+    <span class="small-note">Complete the game first, then mark it done.</span>
+  </div>
+</section>
+
+<section class="activity">
+  <div class="activity-head">
+    <div class="title-row">
+      <div class="num">2</div>
+      <div>
+        <h2>Christmas Spelling Practice</h2>
+        <p>Choose the correct spelling for each Christmas word.</p>
+      </div>
+    </div>
+    <span class="status" id="status2">Pending</span>
+  </div>
+
+  <div class="embed">
+    <iframe src="https://wordwall.net/embed/5cf489cd8f0347338cae5d9948c39768?themeId=6&templateId=5&fontStackId=0" allowfullscreen></iframe>
+  </div>
+
+  <div class="actions">
+    <button class="btn-success" onclick="markDone(2)">✓ I completed this activity</button>
+    <span class="small-note">Look carefully at every letter.</span>
+  </div>
+</section>
+
+<section class="activity">
+  <div class="activity-head">
+    <div class="title-row">
+      <div class="num">3</div>
+      <div>
+        <h2>Type the Christmas Word</h2>
+        <p>Write the vocabulary word correctly from memory.</p>
+      </div>
+    </div>
+    <span class="status" id="status3">Pending</span>
+  </div>
+
+  <div class="embed">
+    <iframe src="https://wordwall.net/embed/1c4f6076780918a0c9618c659c42cc97?themeId=65&templateId=89&fontStackId=0" allowfullscreen></iframe>
+  </div>
+
+  <div class="actions">
+    <button class="btn-success" onclick="markDone(3)">✓ I completed this activity</button>
+    <span class="small-note">This is the closest practice to the final dictation.</span>
+  </div>
+</section>
+
+</main>
+
+<section class="challenge">
+  <h2>🎁 Final Christmas Challenge 🎁</h2>
+  <p>When all three activities are complete, do one last practice on paper.</p>
+  <div class="challenge-box">
+    <strong>Ask an adult to dictate 5 words.</strong><br><br>
+    For each word:<br>
+    1. Write the word correctly.<br>
+    2. Use it in an original sentence.<br>
+    3. Draw a picture that represents the word.<br><br>
+    ⭐ This is your final rehearsal before the test!
+  </div>
+</section>
+
+<div class="footer">
+  ❄ Merry Christmas, Tiki! You can do it! 🎄✨
+</div>
+
+</div>
+
+<script>
+const state={
+  name:localStorage.getItem('christmas_student_name')||'',
+  done:JSON.parse(localStorage.getItem('christmas_done')||'[false,false,false]')
+};
+
+const nameInput=document.getElementById('studentName');
+nameInput.value=state.name;
+
+function saveName(){
+  const v=nameInput.value.trim();
+  if(!v){
+    alert('Write the student name first.');
+    nameInput.focus();
+    return false;
+  }
+  state.name=v;
+  localStorage.setItem('christmas_student_name',v);
+  updateUI();
+  return true;
+}
+
+function markDone(n){
+  if(!saveName()) return;
+  state.done[n-1]=true;
+  localStorage.setItem('christmas_done',JSON.stringify(state.done));
+  updateUI();
+}
+
+function updateUI(){
+  const completed=state.done.filter(Boolean).length;
+  document.getElementById('progressText').textContent=`${completed} of 3 completed`;
+  document.getElementById('progressBar').style.width=`${(completed/3)*100}%`;
+
+  state.done.forEach((d,i)=>{
+    const st=document.getElementById('status'+(i+1));
+    st.textContent=d?'Completed':'Pending';
+    st.classList.toggle('done',d);
+  });
+}
+
+updateUI();
+</script>
+</body>
+</html>
